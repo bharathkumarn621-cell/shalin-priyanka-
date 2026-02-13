@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Shalin Priyanka ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background-color: white;
+      color: #ff4e8a;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffe6f0;
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .heart {
+      position: absolute;
+      color: white;
+      animation: float 6s infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0);}
+      100% {transform: translateY(-100vh);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Shalin Priyanka ❤️</h1>
+    <p>
+      This is not just a link…  
+      It’s my heart.
+    </p>
+
+    <button onclick="reveal()">Open My Heart</button>
+
+    <div id="message" class="hidden">
+      <p>
+        From the moment you came into my life,  
+        everything changed beautifully.
+      </p>
+
+      <p>
+        You are my peace.  
+        My happiness.  
+        My favorite person.
+      </p>
+
+      <p>
+        I don’t want just memories with you…  
+        I want a future with you.
+      </p>
+
+      <h2>
+        Shalin Priyanka,  
+        Will you be mine forever? 💍❤️
+      </h2>
+
+      <p>
+        – Bharath Kumar
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function reveal() {
+      document.getElementById("message").classList.remove("hidden");
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
