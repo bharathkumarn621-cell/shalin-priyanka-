@@ -33,6 +33,10 @@
       margin-bottom: 15px;
     }
 
+    h2 {
+      margin-top: 20px;
+    }
+
     p {
       font-size: 18px;
       line-height: 1.6;
@@ -76,6 +80,28 @@
       0% {transform: translateY(0);}
       100% {transform: translateY(-100vh);}
     }
+
+    /* Yes/No Button Styles */
+    .button-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .button-container button {
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 30px;
+      background-color: white;
+      color: #ff4e8a;
+      transition: 0.3s;
+    }
+
+    .button-container button:hover {
+      background-color: #ffe6f0;
+    }
+
   </style>
 </head>
 
@@ -112,6 +138,11 @@
         Will you be mine forever? 💍❤️
       </h2>
 
+      <div class="button-container">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+      </div>
+
       <p>
         – Bharath Kumar
       </p>
@@ -119,6 +150,7 @@
   </div>
 
   <script>
+    // Reveal message
     function reveal() {
       document.getElementById("message").classList.remove("hidden");
     }
@@ -136,6 +168,27 @@
         heart.remove();
       }, 6000);
     }, 500);
+
+    // Yes/No Button Logic
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+
+    // No button moves when hovered
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // Yes button click
+    yesBtn.addEventListener('click', () => {
+      alert('You clicked Yes! ❤️');
+      // Optional: redirect to another page
+      // window.location.href = "nextpage.html";
+    });
+
   </script>
 
 </body>
